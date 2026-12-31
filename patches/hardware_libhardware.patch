@@ -1,0 +1,16 @@
+diff --git a/include/hardware/gralloc.h b/include/hardware/gralloc.h
+index 5dafea02..8ad1e4b5 100644
+--- a/include/hardware/gralloc.h
++++ b/include/hardware/gralloc.h
+@@ -130,6 +130,11 @@ enum {
+      * out by GRALLOC_USAGE_ALLOC_MASK, so gralloc modules will not need to
+      * handle this flag. */
+     GRALLOC_USAGE_FOREIGN_BUFFERS       = 0x00200000U,
++    GRALLOC_USAGE_SPRD_PRIVATE = 0x01000000,
++    GRALLOC_USAGE_OVERLAY_BUFFER = 0x03000000,
++    GRALLOC_USAGE_VIDEO_BUFFER = 0x05000000,
++    GRALLOC_USAGE_CAMERA_BUFFER = 0x05000000,
++    GRALLOC_USAGE_HW_TILE_ALIGN = 0x08000000,
+ 
+     /* Mask of all flags which could be passed to a gralloc module for buffer
+      * allocation. Any flags not in this mask do not need to be handled by

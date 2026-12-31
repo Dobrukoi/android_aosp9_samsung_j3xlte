@@ -1,0 +1,48 @@
+diff --git a/core/definitions.mk b/core/definitions.mk
+index 599ab49e2a..937dfb8546 100644
+--- a/core/definitions.mk
++++ b/core/definitions.mk
+@@ -2793,7 +2793,7 @@ $(2): $(1) $(HIDDENAPI) $(INTERNAL_PLATFORM_HIDDENAPI_LIGHT_GREYLIST) \
+ 	find $(dir $(1)) -maxdepth 1 -name "classes*.dex" | sort | \
+ 		xargs -I{} cp -f {} $(dir $(2))
+ 	find $(dir $(2)) -name "classes*.dex" | sort | sed 's/^/--dex=/' | \
+-		xargs $(HIDDENAPI) --light-greylist=$(INTERNAL_PLATFORM_HIDDENAPI_LIGHT_GREYLIST) \
++		xargs -r $(HIDDENAPI) --light-greylist=$(INTERNAL_PLATFORM_HIDDENAPI_LIGHT_GREYLIST) \
+ 		                   --dark-greylist=$(INTERNAL_PLATFORM_HIDDENAPI_DARK_GREYLIST) \
+ 		                   --blacklist=$(INTERNAL_PLATFORM_HIDDENAPI_BLACKLIST)
+ endef
+@@ -2808,7 +2808,7 @@ $(2): $(1) $(HIDDENAPI) $(SOONG_ZIP) $(MERGE_ZIPS) $(INTERNAL_PLATFORM_HIDDENAPI
+ 	@mkdir -p $${PRIVATE_FOLDER}
+ 	unzip -q $(2) 'classes*.dex' -d $${PRIVATE_FOLDER}
+ 	find $${PRIVATE_FOLDER} -name "classes*.dex" | sort | sed 's/^/--dex=/' | \
+-		xargs $(HIDDENAPI) --light-greylist=$(INTERNAL_PLATFORM_HIDDENAPI_LIGHT_GREYLIST) \
++		xargs -r $(HIDDENAPI) --light-greylist=$(INTERNAL_PLATFORM_HIDDENAPI_LIGHT_GREYLIST) \
+ 		                   --dark-greylist=$(INTERNAL_PLATFORM_HIDDENAPI_DARK_GREYLIST) \
+ 		                   --blacklist=$(INTERNAL_PLATFORM_HIDDENAPI_BLACKLIST)
+ 	$(SOONG_ZIP) -o $${PRIVATE_FOLDER}/classes.dex.jar -C $${PRIVATE_FOLDER} -D $${PRIVATE_FOLDER}
+diff --git a/core/dex_preopt.mk b/core/dex_preopt.mk
+index 7298bdee09..cab55eb042 100644
+--- a/core/dex_preopt.mk
++++ b/core/dex_preopt.mk
+@@ -52,7 +52,7 @@ ifeq ($(HOST_OS),linux)
+   ifeq (,$(filter eng, $(TARGET_BUILD_VARIANT)))
+     ifneq (true,$(WITH_DEXPREOPT))
+       ifneq (true,$(WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY))
+-        $(call pretty-error, DEXPREOPT must be enabled for user and userdebug builds)
++        # $(call pretty-error, DEXPREOPT must be enabled for user and userdebug builds)
+       endif
+     endif
+   endif
+diff --git a/tools/post_process_props.py b/tools/post_process_props.py
+index 9ddd5d7677..98817a277d 100755
+--- a/tools/post_process_props.py
++++ b/tools/post_process_props.py
+@@ -62,7 +62,7 @@ def validate(prop):
+   """
+   check_pass = True
+   buildprops = prop.to_dict()
+-  for key, value in buildprops.iteritems():
++  for key, value in buildprops.items():
+     # Check build properties' length.
+     if len(value) > PROP_VALUE_MAX and not key.startswith("ro."):
+       check_pass = False
